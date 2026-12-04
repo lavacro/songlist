@@ -5,6 +5,9 @@ import com.lavacro.songlist.model.*;
 import com.lavacro.songlist.service.LanguagesService;
 import com.lavacro.songlist.service.ServicesService;
 import com.lavacro.songlist.service.SongsService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.http.HttpStatus;
@@ -17,46 +20,43 @@ import java.util.List;
 @RequestMapping(value = "/api/v1/songs")
 @RestController
 @Slf4j
+@RequiredArgsConstructor
+@Tag(name = "Songs API", description = "Manages songs and their associated data")
 public class SongsApi {
 	private final SongsService songsService;
 	private final LanguagesService languagesService;
 	private final ServicesService servicesService;
 
-	SongsApi(SongsService songsService, LanguagesService languagesService, ServicesService servicesService) {
-		this.songsService = songsService;
-		this.languagesService = languagesService;
-		this.servicesService = servicesService;
-	}
-
 	@GetMapping
+	@Operation(summary = "Returns all songs")
 	public ResponseEntity<List<SongEntity>> allSongs() {
 		return new ResponseEntity<>(songsService.getAllSongs(), HttpStatus.OK);
 	}
 
 	@GetMapping(value = "/languages")
+	@Operation(summary = "Returns all supported song languages")
 	public ResponseEntity<List<LanguageEntity>> getLanguages() {
 		return new ResponseEntity<>(languagesService.getAllLanguages(), HttpStatus.OK);
 	}
 
 	@GetMapping(value = "/service/{service}")
-	/*
-	 * Returns all songs that have been selected for a service type
-	 */
+	@Operation(summary = "Returns all songs for a service type")
 	public List<SongEntity> getSongsForService(@PathVariable("service") final Integer service) {
 		return songsService.findSongsForService(service);
 	}
 
 	@GetMapping(path = "/sets", produces = MediaType.APPLICATION_JSON_VALUE)
+	@Operation(summary = "Returns all song sets for a service, song and leader")
 	public ResponseEntity<List<CalendarSummaryEntity>> getSongSet(
 			@RequestParam(value = "service") Integer service,
 			@RequestParam(value = "song") Integer song,
 			@RequestParam(value = "leader") Integer leader
 	) {
-
 		return new ResponseEntity<>(servicesService.getSongSets(service, song, leader), HttpStatus.OK);
 	}
 
 	@PutMapping(path = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
+	@Operation(summary = "Updates the song list for a service")
 	public ResponseEntity<GenericResponse> createSongList(
 			@RequestParam(value = "songs") List<Integer> songlist,
 			@RequestParam(value = "service") Integer service
@@ -69,6 +69,7 @@ public class SongsApi {
 	}
 
 	@PostMapping(path = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
+	@Operation(summary = "Creates a new song list for a service")
 	public ResponseEntity<NewListResponse> createSongList(
 			@RequestParam(value = "songs") List<Integer> songlist,
 			@RequestParam(value = "serviceType") Integer serviceType,

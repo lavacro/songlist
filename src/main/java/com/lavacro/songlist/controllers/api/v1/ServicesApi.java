@@ -8,6 +8,7 @@ import com.lavacro.songlist.service.ServicesService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -21,14 +22,10 @@ import java.util.List;
 @Tag(name = "Services API", description = "Endpoints for retrieving service types and active services")
 @RequestMapping(value = "/api/v1/services")
 @RestController
+@RequiredArgsConstructor
 public class ServicesApi {
 	private final ServicesService servicesService;
 	private final ActiveServicesService activeServicesService;
-
-	ServicesApi(ServicesService servicesService, ActiveServicesService activeServicesService) {
-		this.servicesService = servicesService;
-		this.activeServicesService = activeServicesService;
-	}
 
 	@Operation(summary = "Gets all service types")
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
