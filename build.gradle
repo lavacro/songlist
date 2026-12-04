@@ -22,15 +22,15 @@ dependencies {
 	implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
 	implementation "org.springframework.boot:spring-boot-starter-actuator"
 	implementation "org.springframework.boot:spring-boot-starter-data-jpa"
-	implementation 'org.postgresql:postgresql:42.7.14'
+	implementation 'org.postgresql:postgresql:42.7.15'
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
 
-	compileOnly 'org.projectlombok:lombok:1.18.42'
+	compileOnly 'org.projectlombok:lombok:1.18.48'
 	annotationProcessor 'org.projectlombok:lombok'
 }
 
 group = 'com.lavacro'
-version = '1.23.5'
+version = '1.24.0'
 description = 'songlist'
 
 java {

@@ -37,7 +37,7 @@ public interface CalendarSummaryRepository extends JpaRepository<CalendarSummary
 		SELECT DISTINCT cs
 		FROM CalendarSummaryEntity cs
 		JOIN FETCH cs.service
-		LEFT JOIN FETCH cs.details d
+		JOIN FETCH cs.details d
 		LEFT JOIN FETCH d.leaderEntity
 		LEFT JOIN FETCH d.songEntity
 		WHERE
